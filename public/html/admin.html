@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel - EaseEvent</title>
+    <!-- <link rel="stylesheet" href="/public/css/admin.css" /> -->
+     <link rel="stylesheet" href="../css/admin.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Admin Header -->
+    <header class="admin-header">
+      <div class="admin-nav">
+        <div class="admin-logo"><span>Ease</span>Event Admin</div>
+        <div class="admin-actions">
+          <span class="admin-welcome">Welcome, Admin</span>
+          <button class="logout-btn" id="logoutBtn">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Admin Sidebar -->
+    <div class="admin-container">
+      <aside class="admin-sidebar">
+        <nav class="sidebar-nav">
+          <a href="#dashboard" class="nav-item active" data-section="dashboard">
+            <i class="fas fa-tachometer-alt"></i>
+            Dashboard
+          </a>
+          <a href="#events" class="nav-item" data-section="events">
+            <i class="fas fa-calendar-alt"></i>
+            Manage Events
+          </a>
+          <a href="#notices" class="nav-item" data-section="notices">
+            <i class="fas fa-bullhorn"></i>
+            Manage Notices
+          </a>
+          <a href="#participants" class="nav-item" data-section="participants">
+            <i class="fas fa-users"></i>
+            View Participants
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="admin-main">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="content-section active">
+          <div class="section-header">
+            <h1>Dashboard Overview</h1>
+            <p>Welcome to your event management dashboard</p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="fas fa-users"></i>
+              </div>
+              <div class="stat-info">
+                <h3 id="totalParticipants">0</h3>
+                <p>Total Participants</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="fas fa-calendar-alt"></i>
+              </div>
+              <div class="stat-info">
+                <h3 id="totalEvents">0</h3>
+                <p>Active Events</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="fas fa-bullhorn"></i>
+              </div>
+              <div class="stat-info">
+                <h3 id="totalNotices">0</h3>
+                <p>Published Notices</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="recent-activity">
+            <h2>Recent Activity</h2>
+            <div class="activity-list" id="activityList">
+              <p>Loading recent activity...</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Manage Events Section -->
+        <section id="events" class="content-section">
+          <div class="section-header">
+            <h1>Manage Events</h1>
+            <p>Create and manage events</p>
+            <button class="add-btn" id="addEventBtn">
+              <i class="fas fa-plus"></i> Add New Event
+            </button>
+          </div>
+
+          <div class="events-list" id="eventsList">
+            <p>Loading events...</p>
+          </div>
+        </section>
+
+        <!-- Manage Notices Section -->
+        <section id="notices" class="content-section">
+          <div class="section-header">
+            <h1>Manage Notices</h1>
+            <p>Create and publish event notices</p>
+            <button class="add-btn" id="addNoticeBtn">
+              <i class="fas fa-plus"></i> Add New Notice
+            </button>
+          </div>
+
+          <div class="notices-list" id="noticesList">
+            <p>Loading notices...</p>
+          </div>
+        </section>
+
+        <!-- View Participants Section -->
+        <section id="participants" class="content-section">
+          <div class="section-header">
+            <h1>Event Participants</h1>
+            <p>View and manage participant registrations</p>
+          </div>
+
+          <div class="participants-stats">
+            <h2>Registration Statistics</h2>
+            <div class="stats-chart" id="statsChart">
+              <p>Loading statistics...</p>
+            </div>
+          </div>
+
+          <div class="participants-list">
+            <h2>All Participants</h2>
+            <div class="table-container">
+              <table class="participants-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Course</th>
+                    <th>Event</th>
+                    <th>Type</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody id="participantsTable">
+                  <tr>
+                    <td colspan="7">Loading participants...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Add Event Modal -->
+    <div class="modal" id="eventModal">
+      <div class="modal-content">
+        <span class="close" id="closeEventModal">&times;</span>
+        <h2 id="eventModalTitle">Add New Event</h2>
+        <form id="eventForm">
+          <input
+            type="text"
+            id="eventTitle"
+            placeholder="Event Title"
+            required
+          />
+          <textarea
+            id="eventDescription"
+            placeholder="Event Description"
+            rows="4"
+            required
+          ></textarea>
+          <input type="date" id="eventDate" required />
+          <input type="text" id="eventVenue" placeholder="Venue" required />
+          <input
+            type="number"
+            id="eventMaxParticipants"
+            placeholder="Maximum Participants"
+            min="1"
+          />
+          <select id="eventCategory" required>
+            <option value="">Select Category</option>
+            <option value="hackathon">Hackathon</option>
+            <option value="cultural">Cultural Fest</option>
+            <option value="workshop">Workshop</option>
+            <option value="seminar">Seminar</option>
+            <option value="sports">Sports</option>
+          </select>
+          <div class="form-actions">
+            <button type="submit" class="submit-btn">Save Event</button>
+            <button type="button" class="cancel-btn" id="cancelEventBtn">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Add Notice Modal -->
+    <div class="modal" id="noticeModal">
+      <div class="modal-content">
+        <span class="close" id="closeNoticeModal">&times;</span>
+        <h2 id="noticeModalTitle">Add New Notice</h2>
+        <form id="noticeForm">
+          <input
+            type="text"
+            id="noticeTitle"
+            placeholder="Notice Title"
+            required
+          />
+          <textarea
+            id="noticeContent"
+            placeholder="Notice Content"
+            rows="6"
+            required
+          ></textarea>
+          <input type="date" id="noticeDate" required />
+          <input type="text" id="noticeVenue" placeholder="Venue" required />
+          <div class="form-actions">
+            <button type="submit" class="submit-btn">Publish Notice</button>
+            <button type="button" class="cancel-btn" id="cancelNoticeBtn">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+<script src="../js/admin.js"></script>
+  </body>
+</html>
